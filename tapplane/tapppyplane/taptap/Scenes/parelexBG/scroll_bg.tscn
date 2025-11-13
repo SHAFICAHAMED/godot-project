@@ -1,0 +1,26 @@
+[gd_scene load_steps=7 format=3 uid="uid://c07wemqlkj1ut"]
+
+[ext_resource type="PackedScene" uid="uid://duwsoysvusy6m" path="res://Scenes/parelexBG/scrolling_layers.tscn" id="1_46eh2"]
+[ext_resource type="Script" path="res://Scenes/parelexBG/scroll_bg.gd" id="1_wyicc"]
+[ext_resource type="Texture2D" uid="uid://cha6shaviel1v" path="res://assets/background/sky.png" id="2_3ksvv"]
+[ext_resource type="Texture2D" uid="uid://c5bjx0sbd30yc" path="res://assets/background/rocks_1.png" id="4_k0pmk"]
+[ext_resource type="Texture2D" uid="uid://b6krciaf414w1" path="res://assets/background/clouds_2.png" id="4_nbkw8"]
+[ext_resource type="Texture2D" uid="uid://casxrham5ajdx" path="res://assets/background/rocks_2.png" id="5_qfajc"]
+
+[node name="ScrollBg" type="ParallaxBackground"]
+script = ExtResource("1_wyicc")
+
+[node name="ScrollingLayers" parent="." instance=ExtResource("1_46eh2")]
+texture = ExtResource("2_3ksvv")
+
+[node name="ScrollingLayers2" parent="." instance=ExtResource("1_46eh2")]
+texture = ExtResource("4_nbkw8")
+scroll_scale = 0.3
+
+[node name="ScrollingLayers3" parent="." instance=ExtResource("1_46eh2")]
+texture = ExtResource("4_k0pmk")
+scroll_scale = 0.5
+
+[node name="ScrollingLayers4" parent="." instance=ExtResource("1_46eh2")]
+texture = ExtResource("5_qfajc")
+scroll_scale = 0.75

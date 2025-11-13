@@ -1,0 +1,63 @@
+[gd_scene load_steps=5 format=3 uid="uid://cwf8elwdagcrv"]
+
+[ext_resource type="Script" path="res://Scenes/GameOver/game_over.gd" id="1_5nikq"]
+[ext_resource type="LabelSettings" uid="uid://but2sfua38gfe" path="res://assets/lgRed64.tres" id="2_a10va"]
+[ext_resource type="LabelSettings" uid="uid://dj28dh2bpkd12" path="res://assets/LG_WHITE_48.tres" id="2_nbmkq"]
+[ext_resource type="AudioStream" uid="uid://cfajg581ivmcf" path="res://assets/audio/game_over.wav" id="3_uxx55"]
+
+[node name="GameOver" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_5nikq")
+
+[node name="GameOverLabel" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -145.0
+offset_top = -35.0
+offset_right = 145.0
+offset_bottom = 35.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "GAME OVER
+"
+label_settings = ExtResource("2_a10va")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="SpaceLabel" type="Label" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -145.0
+offset_top = -35.0
+offset_right = 145.0
+offset_bottom = 35.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "PRESS SPACE
+"
+label_settings = ExtResource("2_nbmkq")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Timer" type="Timer" parent="."]
+wait_time = 2.0
+one_shot = true
+
+[node name="GameOverSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("3_uxx55")
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

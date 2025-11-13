@@ -1,0 +1,12 @@
+ea4bc82a6ad023ab7ee23ee620429895
+::res://::1733397900
+icon.svg::CompressedTexture2D::8747358805462644781::1731727562::1731727589::1::::<><>::
+player.gd::GDScript::-1::1733195444::0::1::::<>CharacterBody2D<>::
+player.tscn::PackedScene::2478581560208766329::1733196538::0::1::::<><>::res://player.gd<>uid://dwvjyscwj6ta0::::res://icon.svg
+::res://assets/::1733393897
+background-made-from-bricks.jpg::CompressedTexture2D::8100449018893211641::1733195772::1733195779::1::::<><>::
+square(player).png::CompressedTexture2D::6896935271601629172::1733393897::1733397905::1::::<><>::
+::res://Scenes/::1733196538
+game.tscn::PackedScene::5501936449127394329::1733196538::0::1::::<><>::uid://cujfmbm86f7em::::res://Scenes/walls/walls.tscn<>uid://bbkv414bkl42x::::res://player.tscn
+::res://Scenes/walls/::1733196538
+walls.tscn::PackedScene::6195522727026111052::1733196538::0::1::::<><>::uid://dnn6hg5t2aypl::::res://assets/background-made-from-bricks.jpg

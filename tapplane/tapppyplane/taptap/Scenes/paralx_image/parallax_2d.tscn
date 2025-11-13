@@ -1,0 +1,11 @@
+[gd_scene load_steps=2 format=3 uid="uid://dof23j1eyporh"]
+
+[ext_resource type="Script" path="res://Scenes/paralx_image/parallax_2d.gd" id="1_m3vt0"]
+
+[node name="Parallax2D" type="Parallax2D"]
+z_index = -4
+follow_viewport = false
+ignore_camera_scroll = true
+script = ExtResource("1_m3vt0")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]

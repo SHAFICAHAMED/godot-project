@@ -1,0 +1,11 @@
+[gd_scene load_steps=2 format=3 uid="uid://b5rb7ynqxac8p"]
+
+[ext_resource type="Script" path="res://Scenes/parelex_BG/paralex_img_auto.gd" id="1_g4hhr"]
+
+[node name="ParalexImgAuto" type="Parallax2D"]
+z_index = -4
+follow_viewport = false
+ignore_camera_scroll = true
+script = ExtResource("1_g4hhr")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]

@@ -1,0 +1,28 @@
+[gd_scene load_steps=6 format=3 uid="uid://daa24daqp0irn"]
+
+[ext_resource type="PackedScene" uid="uid://b5rb7ynqxac8p" path="res://Scenes/parelex_BG/ParalexImgAuto.tscn" id="1_wmb7g"]
+[ext_resource type="Texture2D" uid="uid://cha6shaviel1v" path="res://assets/background/sky.png" id="2_amm8r"]
+[ext_resource type="Texture2D" uid="uid://b6krciaf414w1" path="res://assets/background/clouds_2.png" id="3_801f7"]
+[ext_resource type="Texture2D" uid="uid://c5bjx0sbd30yc" path="res://assets/background/rocks_1.png" id="4_82nrx"]
+[ext_resource type="Texture2D" uid="uid://casxrham5ajdx" path="res://assets/background/rocks_2.png" id="5_qocd5"]
+
+[node name="ParrelxBgAuto" type="CanvasLayer"]
+
+[node name="ParalexImgAuto" parent="." instance=ExtResource("1_wmb7g")]
+scroll_scale = Vector2(0, 0)
+texture = ExtResource("2_amm8r")
+
+[node name="ParalexImgAuto2" parent="." instance=ExtResource("1_wmb7g")]
+scroll_scale = Vector2(0.3, 0.3)
+autoscroll = Vector2(-50, 0)
+texture = ExtResource("3_801f7")
+
+[node name="ParalexImgAuto3" parent="." instance=ExtResource("1_wmb7g")]
+scroll_scale = Vector2(0.5, 0.5)
+autoscroll = Vector2(-80, 0)
+texture = ExtResource("4_82nrx")
+
+[node name="ParalexImgAuto4" parent="." instance=ExtResource("1_wmb7g")]
+scroll_scale = Vector2(0.7, 0.7)
+autoscroll = Vector2(-120, 0)
+texture = ExtResource("5_qocd5")

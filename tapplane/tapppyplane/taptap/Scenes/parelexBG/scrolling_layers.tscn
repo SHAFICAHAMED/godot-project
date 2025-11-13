@@ -1,0 +1,9 @@
+[gd_scene load_steps=2 format=3 uid="uid://duwsoysvusy6m"]
+
+[ext_resource type="Script" path="res://parallax_layer.gd" id="1_33lio"]
+
+[node name="ScrollingLayers" type="ParallaxLayer"]
+script = ExtResource("1_33lio")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+centered = false

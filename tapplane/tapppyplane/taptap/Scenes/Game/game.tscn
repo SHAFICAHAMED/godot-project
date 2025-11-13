@@ -1,0 +1,80 @@
+[gd_scene load_steps=13 format=3 uid="uid://hw0rrngxlne5"]
+
+[ext_resource type="Texture2D" uid="uid://casxrham5ajdx" path="res://assets/background/rocks_2.png" id="1_beoxj"]
+[ext_resource type="Script" path="res://Scenes/Game/game.gd" id="1_vtrjf"]
+[ext_resource type="PackedScene" uid="uid://c07wemqlkj1ut" path="res://Scenes/parelexBG/scroll_bg.tscn" id="2_3wva8"]
+[ext_resource type="PackedScene" uid="uid://dof23j1eyporh" path="res://Scenes/paralx_image/parallax_2d.tscn" id="2_78los"]
+[ext_resource type="PackedScene" uid="uid://drpr1kh4ept1b" path="res://Scenes/plane/plane.tscn" id="2_di8xo"]
+[ext_resource type="PackedScene" uid="uid://cwf8elwdagcrv" path="res://Scenes/GameOver/game_over.tscn" id="2_hml7v"]
+[ext_resource type="PackedScene" uid="uid://daa24daqp0irn" path="res://Scenes/parelex_BG/parrelx_bg_auto.tscn" id="2_k7lsw"]
+[ext_resource type="PackedScene" uid="uid://ddf0571fr0v7j" path="res://Scenes/barrier/barrier.tscn" id="3_0gl55"]
+[ext_resource type="PackedScene" uid="uid://d1thb28ie07yi" path="res://Scenes/Hud/hud.tscn" id="3_i583t"]
+[ext_resource type="Texture2D" uid="uid://cha6shaviel1v" path="res://assets/background/sky.png" id="3_k21fg"]
+[ext_resource type="Texture2D" uid="uid://b6krciaf414w1" path="res://assets/background/clouds_2.png" id="4_16es5"]
+[ext_resource type="Texture2D" uid="uid://c5bjx0sbd30yc" path="res://assets/background/rocks_1.png" id="5_fcu5j"]
+
+[node name="Game" type="Node2D"]
+script = ExtResource("1_vtrjf")
+
+[node name="ParrelxBgAuto" parent="." instance=ExtResource("2_k7lsw")]
+layer = 16
+visible = false
+
+[node name="Parelx_Bg" type="Node2D" parent="."]
+visible = false
+position = Vector2(0, 427)
+
+[node name="Parallax2D" parent="Parelx_Bg" instance=ExtResource("2_78los")]
+scroll_scale = Vector2(0, 0)
+texture = ExtResource("3_k21fg")
+
+[node name="Parallax2D2" parent="Parelx_Bg" instance=ExtResource("2_78los")]
+scroll_scale = Vector2(0.3, 0.3)
+autoscroll = Vector2(-20, 0)
+texture = ExtResource("4_16es5")
+
+[node name="Parallax2D3" parent="Parelx_Bg" instance=ExtResource("2_78los")]
+scroll_scale = Vector2(0.5, 0.5)
+autoscroll = Vector2(-50, 0)
+texture = ExtResource("5_fcu5j")
+
+[node name="Parallax2D4" parent="Parelx_Bg" instance=ExtResource("2_78los")]
+scroll_scale = Vector2(0.7, 0.7)
+autoscroll = Vector2(-80, 0)
+texture = ExtResource("1_beoxj")
+
+[node name="ScrollBg" parent="." instance=ExtResource("2_3wva8")]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="GameOver" parent="CanvasLayer" instance=ExtResource("2_hml7v")]
+
+[node name="Hud" parent="CanvasLayer" instance=ExtResource("3_i583t")]
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(259, 343)
+texture = ExtResource("1_beoxj")
+
+[node name="Plane" parent="." instance=ExtResource("2_di8xo")]
+position = Vector2(72, 392)
+
+[node name="Barrier" parent="." instance=ExtResource("3_0gl55")]
+position = Vector2(5, -13)
+
+[node name="Barrier2" parent="." instance=ExtResource("3_0gl55")]
+position = Vector2(8, 860)
+
+[node name="SpawnU" type="Marker2D" parent="."]
+position = Vector2(596, 322)
+
+[node name="SpawnL" type="Marker2D" parent="."]
+position = Vector2(596, 522)
+
+[node name="PipesHolder" type="Node" parent="."]
+
+[node name="Timer" type="Timer" parent="."]
+wait_time = 1.2
+autostart = true
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

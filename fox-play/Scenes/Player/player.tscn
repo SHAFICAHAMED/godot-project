@@ -1,8 +1,9 @@
-[gd_scene load_steps=28 format=3 uid="uid://iqcog4gw3uic"]
+[gd_scene load_steps=30 format=3 uid="uid://iqcog4gw3uic"]
 
 [ext_resource type="Texture2D" uid="uid://dav6yb0kn3q8m" path="res://assets/player/player.png" id="1_0gbee"]
 [ext_resource type="Script" path="res://Scenes/Player/player.gd" id="1_u85sq"]
 [ext_resource type="PackedScene" uid="uid://dv8v0261jph5o" path="res://Scenes/PlayerCam/player_cam.tscn" id="3_lruxx"]
+[ext_resource type="PackedScene" uid="uid://biouaqli2k085" path="res://Scenes/Shooter/shooter.tscn" id="4_vctvt"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_mku8g"]
 radius = 6.0
@@ -189,6 +190,10 @@ states/Grounded/position = Vector2(381.333, 102.593)
 states/Start/position = Vector2(188, 100.477)
 transitions = ["Start", "Grounded", SubResource("AnimationNodeStateMachineTransition_0ysc8"), "Grounded", "Air", SubResource("AnimationNodeStateMachineTransition_hxg7v"), "Air", "Grounded", SubResource("AnimationNodeStateMachineTransition_dkmre")]
 
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_sqpmo"]
+radius = 6.0
+height = 18.0
+
 [node name="Player" type="CharacterBody2D"]
 collision_layer = 0
 script = ExtResource("1_u85sq")
@@ -225,3 +230,14 @@ theme_override_font_sizes/font_size = 100
 text = "00000
 00000
 00000"
+
+[node name="Area2D" type="Area2D" parent="."]
+collision_layer = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+position = Vector2(0, 2)
+shape = SubResource("CapsuleShape2D_sqpmo")
+
+[node name="Shooter" parent="." instance=ExtResource("4_vctvt")]
+speed = 250.0
+shoot_delay = 1.0

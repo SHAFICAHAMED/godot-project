@@ -1,0 +1,75 @@
+[gd_scene load_steps=2 format=3 uid="uid://cujfmbm86f7em"]
+
+[ext_resource type="Texture2D" uid="uid://dnn6hg5t2aypl" path="res://assets/background-made-from-bricks.jpg" id="1_cv4i0"]
+
+[node name="Walls" type="Node2D"]
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(26, 558)
+scale = Vector2(0.00968242, 0.0384154)
+texture = ExtResource("1_cv4i0")
+
+[node name="Sprite2D2" type="Sprite2D" parent="."]
+position = Vector2(26, 689)
+scale = Vector2(0.00968242, 0.0384154)
+texture = ExtResource("1_cv4i0")
+
+[node name="Sprite2D3" type="Sprite2D" parent="."]
+position = Vector2(26, 814)
+scale = Vector2(0.00968242, 0.0384154)
+texture = ExtResource("1_cv4i0")
+
+[node name="Sprite2D4" type="Sprite2D" parent="."]
+position = Vector2(26, 430)
+scale = Vector2(0.00968242, 0.0384154)
+texture = ExtResource("1_cv4i0")
+
+[node name="Sprite2D5" type="Sprite2D" parent="."]
+position = Vector2(26, 302)
+scale = Vector2(0.00968242, 0.0384154)
+texture = ExtResource("1_cv4i0")
+
+[node name="Sprite2D6" type="Sprite2D" parent="."]
+position = Vector2(26, 70.0001)
+scale = Vector2(0.00968242, 0.0384154)
+texture = ExtResource("1_cv4i0")
+
+[node name="Sprite2D7" type="Sprite2D" parent="."]
+position = Vector2(26, 190)
+scale = Vector2(0.00968242, 0.0384154)
+texture = ExtResource("1_cv4i0")
+
+[node name="Sprite2D8" type="Sprite2D" parent="."]
+position = Vector2(450, 558)
+scale = Vector2(0.00968242, 0.0384154)
+texture = ExtResource("1_cv4i0")
+
+[node name="Sprite2D9" type="Sprite2D" parent="."]
+position = Vector2(450, 689)
+scale = Vector2(0.00968242, 0.0384154)
+texture = ExtResource("1_cv4i0")
+
+[node name="Sprite2D10" type="Sprite2D" parent="."]
+position = Vector2(450, 814)
+scale = Vector2(0.00968242, 0.0384154)
+texture = ExtResource("1_cv4i0")
+
+[node name="Sprite2D11" type="Sprite2D" parent="."]
+position = Vector2(450, 430)
+scale = Vector2(0.00968242, 0.0384154)
+texture = ExtResource("1_cv4i0")
+
+[node name="Sprite2D12" type="Sprite2D" parent="."]
+position = Vector2(450, 302)
+scale = Vector2(0.00968242, 0.0384154)
+texture = ExtResource("1_cv4i0")
+
+[node name="Sprite2D13" type="Sprite2D" parent="."]
+position = Vector2(450, 70.0001)
+scale = Vector2(0.00968242, 0.0384154)
+texture = ExtResource("1_cv4i0")
+
+[node name="Sprite2D14" type="Sprite2D" parent="."]
+position = Vector2(450, 190)
+scale = Vector2(0.00968242, 0.0384154)
+texture = ExtResource("1_cv4i0")

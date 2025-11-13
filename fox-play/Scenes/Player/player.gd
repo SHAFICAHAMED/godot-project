@@ -6,6 +6,7 @@ class_name  Player
 
 @onready var sprite_2d: Sprite2D = $Sprite2D
 @onready var debug_label: Label = $DebugLabel
+@onready var shooter: Shooter = $Shooter
 
 
 const GRAVITY:float=690.0
@@ -16,6 +17,15 @@ const MAX_FALL:float=350.0
 func _ready() -> void:
 	pass # Replace with function body.
 
+
+func _enter_tree() -> void:
+	add_to_group(Constant.PLAYER_GROUP)
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed("shoot"):
+		var dir:=Vector2.LEFT if sprite_2d.flip_h else Vector2.RIGHT
+		shooter.shoot(dir)
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:

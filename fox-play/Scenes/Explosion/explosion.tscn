@@ -1,0 +1,62 @@
+[gd_scene load_steps=10 format=3 uid="uid://bb2to5k6s7esr"]
+
+[ext_resource type="Texture2D" uid="uid://cve5ois5kpsdv" path="res://assets/explosion/enemy-deadth.png" id="1_v66f2"]
+[ext_resource type="Script" path="res://explosion.gd" id="2_licw3"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xl7rp"]
+atlas = ExtResource("1_v66f2")
+region = Rect2(0, 0, 40, 41)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sr2tm"]
+atlas = ExtResource("1_v66f2")
+region = Rect2(40, 0, 40, 41)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_en0iu"]
+atlas = ExtResource("1_v66f2")
+region = Rect2(80, 0, 40, 41)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ammoi"]
+atlas = ExtResource("1_v66f2")
+region = Rect2(120, 0, 40, 41)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ibqlh"]
+atlas = ExtResource("1_v66f2")
+region = Rect2(160, 0, 40, 41)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ujt7a"]
+atlas = ExtResource("1_v66f2")
+region = Rect2(200, 0, 40, 41)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ta4tu"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xl7rp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_sr2tm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_en0iu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ammoi")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ibqlh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ujt7a")
+}],
+"loop": false,
+"name": &"default",
+"speed": 7.0
+}]
+
+[node name="Explosion" type="AnimatedSprite2D"]
+sprite_frames = SubResource("SpriteFrames_ta4tu")
+autoplay = "default"
+frame_progress = 0.026772
+script = ExtResource("2_licw3")
+
+[connection signal="animation_finished" from="." to="." method="_on_animation_finished"]

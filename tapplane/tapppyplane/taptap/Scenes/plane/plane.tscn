@@ -1,0 +1,68 @@
+[gd_scene load_steps=8 format=3 uid="uid://drpr1kh4ept1b"]
+
+[ext_resource type="Script" path="res://Scenes/plane/plane.gd" id="1_jmxou"]
+[ext_resource type="SpriteFrames" uid="uid://c0uad4l451gtr" path="res://assets/plane_frames.tres" id="1_vox4n"]
+[ext_resource type="AudioStream" uid="uid://d04gf882id0bb" path="res://assets/audio/engine.mp3" id="3_fyhqx"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_23thb"]
+radius = 23.0
+
+[sub_resource type="Animation" id="Animation_u4844"]
+resource_name = "POWER"
+length = 0.3
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite2D:rotation")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.133333, 0.3),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [0.0, -0.349066, 0.0]
+}
+
+[sub_resource type="Animation" id="Animation_mdcgu"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite2D:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_dkbhq"]
+_data = {
+"POWER": SubResource("Animation_u4844"),
+"RESET": SubResource("Animation_mdcgu")
+}
+
+[node name="Plane" type="CharacterBody2D" groups=["Plane"]]
+script = ExtResource("1_jmxou")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+scale = Vector2(0.75, 0.75)
+sprite_frames = ExtResource("1_vox4n")
+animation = &"fly"
+autoplay = "fly"
+frame = 2
+frame_progress = 0.977023
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_23thb")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+"": SubResource("AnimationLibrary_dkbhq")
+}
+
+[node name="Sound" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("3_fyhqx")
+autoplay = true

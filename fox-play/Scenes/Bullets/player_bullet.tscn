@@ -1,0 +1,18 @@
+[gd_scene load_steps=4 format=3 uid="uid://d15bi005qfhl5"]
+
+[ext_resource type="PackedScene" uid="uid://dxjgovoupmeww" path="res://Scenes/Bullets/base_bullet.tscn" id="1_lawg2"]
+[ext_resource type="Texture2D" uid="uid://d0il4e55uhypb" path="res://assets/items/bullet1.png" id="2_ronda"]
+[ext_resource type="Shape2D" uid="uid://udn7ri15tfkk" path="res://Resource/BulletShapes.tres" id="3_c6t1p"]
+
+[node name="PlayerBullet" instance=ExtResource("1_lawg2")]
+collision_layer = 4
+collision_mask = 8
+
+[node name="Sprite2D" parent="." index="0"]
+texture = ExtResource("2_ronda")
+
+[node name="CollisionShape2D" parent="." index="1"]
+shape = ExtResource("3_c6t1p")
+
+[node name="LifeTimer" parent="." index="2"]
+life_time = 3.0

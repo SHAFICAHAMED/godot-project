@@ -1,0 +1,10 @@
+[gd_scene load_steps=3 format=3 uid="uid://ckngdboxscp7n"]
+
+[ext_resource type="PackedScene" uid="uid://cujfmbm86f7em" path="res://Scenes/walls/walls.tscn" id="1_88k1m"]
+[ext_resource type="PackedScene" uid="uid://bbkv414bkl42x" path="res://player.tscn" id="2_iiq8s"]
+
+[node name="Game" type="Node2D"]
+
+[node name="Walls" parent="." instance=ExtResource("1_88k1m")]
+
+[node name="Player" parent="." instance=ExtResource("2_iiq8s")]
